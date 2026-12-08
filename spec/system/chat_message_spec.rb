@@ -27,8 +27,11 @@ RSpec.describe "Discourse Video - chat message" do
     )
 
     mux_url = %r{\Ahttps://(image|stream)\.mux\.com/}
-    page.driver.with_playwright_page do |playwright_page|
-      playwright_page.route(mux_url, ->(route, _request) { route.abort })
+    driver = page.driver
+    browser_page_method =
+      driver.respond_to?(:with_browser_page) ? :with_browser_page : :with_playwright_page
+    driver.public_send(browser_page_method) do |browser_page|
+      browser_page.route(mux_url, ->(route, _request) { route.abort })
 
       chat_page.visit_channel(channel)
 
@@ -49,7 +52,7 @@ RSpec.describe "Discourse Video - chat message" do
       expect(chat_videos).to have_tagged_player(video)
       expect(chat_videos).to have_untouched_embed("unknown")
     ensure
-      playwright_page.unroute(mux_url)
+      browser_page.unroute(mux_url)
     end
   end
 
