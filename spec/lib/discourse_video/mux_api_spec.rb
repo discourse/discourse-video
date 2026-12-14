@@ -25,7 +25,6 @@ describe DiscourseVideo::MuxApi do
         headers: {
           "Authorization" => "Basic OTg3NjU0MzIxOmFiYw==",
           "Content-Type" => "application/json",
-          "Host" => "api.mux.com",
         },
       ).to_return(status: 200, body: {}.to_json, headers: {})
     end
@@ -53,7 +52,6 @@ describe DiscourseVideo::MuxApi do
         headers: {
           "Authorization" => "Basic OTg3NjU0MzIxOmFiYw==",
           "Content-Type" => "application/json",
-          "Host" => "api.mux.com",
         },
       ).to_return(status: 200, body: {}.to_json, headers: {})
     end

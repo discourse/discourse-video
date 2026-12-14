@@ -19,14 +19,13 @@ module DiscourseVideo
         cors_origin: "*",
       }
       response =
-        Excon.post(
-          url,
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Basic #{auth}",
-          },
-          body: body.to_json,
-        )
+        Faraday
+          .new { |f| f.adapter FinalDestination::FaradayAdapter }
+          .post(
+            url,
+            body.to_json,
+            { "Content-Type" => "application/json", "Authorization" => "Basic #{auth}" },
+          )
       #TODO handle 401 unauthorized
       JSON.parse(response.body) if [200, 201].include?(response.status)
     end
