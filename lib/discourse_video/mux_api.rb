@@ -19,15 +19,13 @@ module DiscourseVideo
         cors_origin: "*",
       }
       response =
-        Faraday
-          .new { |f| f.adapter FinalDestination::FaradayAdapter }
-          .post(
-            url,
-            body.to_json,
-            { "Content-Type" => "application/json", "Authorization" => "Basic #{auth}" },
-          )
+        FinalDestination::HTTP.post(
+          URI(url),
+          body.to_json,
+          { "Content-Type" => "application/json", "Authorization" => "Basic #{auth}" },
+        )
       #TODO handle 401 unauthorized
-      JSON.parse(response.body) if [200, 201].include?(response.status)
+      JSON.parse(response.body) if [200, 201].include?(response.code.to_i)
     end
   end
 end
